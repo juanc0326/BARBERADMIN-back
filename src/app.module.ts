@@ -14,15 +14,16 @@ import { TelegramModule } from './telegram/telegram.module';
 @Module({
   imports: [
     TypeOrmModule.forRoot({
-      type: 'postgres',
-      host: 'localhost',
-      port: 5432,
-      username: 'postgres',
-      password: '333',        
-      database: 'barber_admin',
-      autoLoadEntities: true,
-      synchronize: true,
-    }),
+  type: 'postgres',
+  host: process.env.PGHOST,
+  port: parseInt(process.env.PGPORT || '5432'),
+  username: process.env.PGUSER,
+  password: process.env.PGPASSWORD,
+  database: process.env.PGDATABASE,
+  autoLoadEntities: true,
+  synchronize: true,
+  ssl:false , // requerido en Railway
+}),
     AuthModule,
     BarberosModule,
     CitasModule,
