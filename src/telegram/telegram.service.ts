@@ -85,7 +85,7 @@ export class TelegramService implements OnModuleInit {
         sesion.paso = 'barbero';
         this.sesiones.set(ctx.from.id, sesion);
  
-        const res = await fetch('http://localhost:3001/barberos');
+        const res = await fetch('http://https://barberadmin-back-production.up.railway.app/barberos');
         const barberos: any[] = await res.json();
         const botones = barberos.map(b => [b.name]);
         ctx.reply('¿Con cuál barbero quieres tu cita?', Markup.keyboard(botones).resize());
@@ -95,7 +95,7 @@ export class TelegramService implements OnModuleInit {
         sesion.paso = 'servicio';
         this.sesiones.set(ctx.from.id, sesion);
  
-        const res = await fetch('http://localhost:3001/servicios');
+        const res = await fetch('http://https://barberadmin-back-production.up.railway.app/servicios');
         const servicios: any[] = await res.json();
         const botones = servicios.map(s => [`${s.nombre} - $${s.precio}`]);
         ctx.reply('¿Qué servicio deseas?', Markup.keyboard(botones).resize());
